@@ -1,0 +1,21 @@
+STEP-BY-STEP INSTRUCTIONS (Push to GitHub & Chronological Commit History)
+
+1. Create a new empty repository on GitHub and copy its URL.
+
+2. Initialize local Git repo and add your project file (app.py):
+   git init
+   git branch -M main
+   git add app.py
+   git commit -m "Initial commit"
+
+3. Link local repo to GitHub remote and push:
+   git remote add origin <your-github-repo-url>
+   git push -u origin main
+
+4. Make another change in app.py, stage, commit, and push:
+   git add app.py
+   git commit -m "Second commit: updated app"
+   git push
+
+5. Display chronological history of commits (oldest first):
+   git log --reverse --oneline

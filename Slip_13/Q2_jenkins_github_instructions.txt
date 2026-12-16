@@ -1,0 +1,14 @@
+STEP-BY-STEP INSTRUCTIONS (Automated Deployment with Jenkins Pipeline & GitHub)
+
+Task 1: Configure Jenkins with GitHub
+1. Install & start Jenkins; ensure Git & GitHub plugins are installed.
+2. In GitHub Repo -> Settings -> Webhooks -> Add:
+   http://<jenkins-host>:8080/github-webhook/
+
+Task 2 & 3: Create Pipeline, Archive Artifacts & Deploy
+3. In Jenkins -> "New Item" -> "Pipeline":
+   - Triggers: Check "GitHub hook trigger for GITScm polling".
+   - Pipeline Definition: "Pipeline script from SCM" (Git -> repo URL -> Jenkinsfile),
+     OR paste the contents of Jenkinsfile directly.
+4. Click "Build Now" or push a commit to GitHub to trigger:
+   - Checkout -> Build & Archive (*.html) -> Deploy to /var/www/html/.

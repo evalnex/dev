@@ -1,0 +1,22 @@
+STEP-BY-STEP INSTRUCTIONS (Bitbucket: Branch, Edit, Merge via Bitbucket Interface)
+
+1. Create a repository on Bitbucket and clone it:
+   git clone <bitbucket-repo-url>
+   cd <repo-folder>
+
+2. Create a separate branch and add notes.txt:
+   git checkout -b feature-branch
+   git add notes.txt
+   git commit -m "Add notes.txt on feature-branch"
+   git push -u origin feature-branch
+
+3. Make a change to notes.txt, commit, and push again:
+   git add notes.txt
+   git commit -m "Update notes.txt"
+   git push
+
+4. Merge using Bitbucket Web Interface:
+   - Open your repository on Bitbucket.org.
+   - Go to "Pull requests" -> "Create pull request".
+   - Source: feature-branch -> Destination: main.
+   - Click "Create pull request", review changes, and click "Merge".

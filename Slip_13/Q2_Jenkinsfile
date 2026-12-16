@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/<username>/<repo>.git'
+            }
+        }
+        stage('Build & Archive') {
+            steps {
+                echo 'Building web application...'
+                archiveArtifacts artifacts: '*.html', fingerprint: true
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh 'sudo cp index.html /var/www/html/'
+            }
+        }
+    }
+}

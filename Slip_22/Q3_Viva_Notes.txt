@@ -1,0 +1,3 @@
+Slip 22 - Viva Notes
+- Q1 (Maven Java Project & Compile): Be ready to explain the workflow, key commands, and purpose of each step.
+- Q2 (Docker Hello World HTML): Know the difference between local vs remote operations, CI vs CD, or container vs VM.

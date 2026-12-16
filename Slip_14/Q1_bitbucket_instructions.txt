@@ -1,0 +1,28 @@
+STEP-BY-STEP INSTRUCTIONS (Bitbucket: Repo, Access Controls & Branch PR)
+
+Task 1: Create & Push README.md
+1. Create a new Bitbucket repo with name & description, then clone it:
+   git clone <bitbucket-repo-url>
+   cd <repo-folder>
+2. Add README.md, commit, and push to main:
+   git add README.md
+   git commit -m "Add README.md"
+   git push -u origin main
+
+Task 2: Setting Up Access Controls
+3. On Bitbucket.org -> Repository settings -> User and group access:
+   - Invite a collaborator with "Read" permission.
+   - Change their permission to "Write" and verify they can push.
+4. Add access_control.md documenting this change, commit, and push:
+   git add access_control.md
+   git commit -m "Document access control changes"
+   git push origin main
+
+Task 3: Working with Branches
+5. Create branch feature/update-readme:
+   git checkout -b feature/update-readme
+6. Update README.md, commit, and push:
+   git add README.md
+   git commit -m "Update README.md"
+   git push -u origin feature/update-readme
+7. On Bitbucket.org, create a Pull Request into main, review, and merge.

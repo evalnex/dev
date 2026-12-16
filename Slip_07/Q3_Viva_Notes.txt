@@ -1,0 +1,3 @@
+Slip 07 - Viva Notes
+- Q1 (GitLab Branch, Merge & Pull): Be ready to explain the workflow, key commands, and purpose of each step.
+- Q2 (CI Webhook + Jenkins Execute Shell): Know the difference between local vs remote operations, CI vs CD, or container vs VM.

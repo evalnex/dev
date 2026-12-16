@@ -1,0 +1,25 @@
+STEP-BY-STEP INSTRUCTIONS (Bitbucket Operations: example.txt & Pull Request)
+
+Task 1: Create & Clone
+1. Create a new repository on Bitbucket.org.
+2. Clone it locally:
+   git clone <bitbucket-repo-url>
+   cd <repo-folder>
+
+Task 2: Add example.txt & Create feature Branch
+3. Copy example.txt into the repo, stage, and commit:
+   git add example.txt
+   git commit -m "Add example.txt"
+   git push origin main
+4. Create and switch to branch 'feature':
+   git checkout -b feature
+5. Edit example.txt and commit:
+   git add example.txt
+   git commit -m "Update example.txt in feature branch"
+
+Task 3: Push, Pull Request & Merge
+6. Push feature branch to Bitbucket:
+   git push -u origin feature
+7. On Bitbucket.org -> "Pull requests" -> "Create pull request":
+   - Source: feature -> Destination: main.
+   - Review the diff and click "Merge".

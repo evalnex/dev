@@ -1,0 +1,3 @@
+Slip 16 - Viva Notes
+- Q1 (Maven Java Project & Compile): Be ready to explain the workflow, key commands, and purpose of each step.
+- Q2 (CI/CD Jenkins, Git & Local HTTP Server): Know the difference between local vs remote operations, CI vs CD, or container vs VM.

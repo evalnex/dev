@@ -1,0 +1,3 @@
+Slip 04 - Viva Notes
+- Q1 (Maven Compile, Test & JAR): Be ready to explain the workflow, key commands, and purpose of each step.
+- Q2 (Git Status, Log, Diff & Commit): Know the difference between local vs remote operations, CI vs CD, or container vs VM.

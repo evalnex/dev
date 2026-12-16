@@ -1,0 +1,22 @@
+STEP-BY-STEP INSTRUCTIONS (Git Status, Log, Diff, Commit, Chronological History)
+
+1. Initialize repo and make first commit with app.py:
+   git init
+   git add app.py
+   git commit -m "Initial commit"
+
+2. Modify app.py (add a new print line), then check status:
+   git status
+
+3. See difference between working directory and last commit:
+   git diff
+
+4. Stage and commit the updated file:
+   git add app.py
+   git commit -m "Updated greeting message"
+
+5. View full log history:
+   git log
+
+6. Display chronological history of commits (oldest to newest):
+   git log --reverse --oneline

@@ -1,0 +1,3 @@
+Slip 21 - Viva Notes
+- Q1 (Bitbucket UI Branch & Merge): Be ready to explain the workflow, key commands, and purpose of each step.
+- Q2 (CI with Jenkins & Git): Know the difference between local vs remote operations, CI vs CD, or container vs VM.

@@ -1,0 +1,3 @@
+Slip 09 - Viva Notes
+- Q1 (Bitbucket Operations (example.txt & PR)): Be ready to explain the workflow, key commands, and purpose of each step.
+- Q2 (Maven Dependencies & pom.xml): Know the difference between local vs remote operations, CI vs CD, or container vs VM.

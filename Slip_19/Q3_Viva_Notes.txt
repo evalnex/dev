@@ -1,0 +1,3 @@
+Slip 19 - Viva Notes
+- Q1 (Git & GitHub (project.md + feature-branch)): Be ready to explain the workflow, key commands, and purpose of each step.
+- Q2 (GitHub Branch, Merge & History): Know the difference between local vs remote operations, CI vs CD, or container vs VM.

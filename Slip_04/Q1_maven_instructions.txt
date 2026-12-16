@@ -1,0 +1,18 @@
+STEP-BY-STEP INSTRUCTIONS (Maven: Compile, Test & Package JAR)
+
+1. Ensure folder structure matches Q*_maven_project/:
+   pom.xml
+   src/main/java/com/example/App.java
+   src/test/java/com/example/AppTest.java
+
+2. Compile the source code:
+   mvn compile
+
+3. Run unit tests (JUnit):
+   mvn test
+
+4. Package into a JAR artifact (created in target/):
+   mvn package
+
+5. Run the generated JAR:
+   java -cp target/devops-demo-1.0-SNAPSHOT.jar com.example.App

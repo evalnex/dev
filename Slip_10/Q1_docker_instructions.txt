@@ -1,0 +1,17 @@
+STEP-BY-STEP INSTRUCTIONS (Docker & Containerization)
+
+Task 1: Dockerfile Creation & Build
+1. Place index.html and Dockerfile (rename Q*_Dockerfile to Dockerfile) in one folder.
+2. Build and tag the Docker image:
+   docker build -t my-nginx-app:1.0 .
+3. Verify image exists:
+   docker images
+
+Task 2: Run, Test & Clean Up Container
+4. Run container mapping host port 8080 to container port 80:
+   docker run -d --name web-test -p 8080:80 my-nginx-app:1.0
+5. Open browser or run curl to verify:
+   curl http://localhost:8080
+6. Stop and remove the container after testing:
+   docker stop web-test
+   docker rm web-test

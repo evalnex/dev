@@ -1,0 +1,3 @@
+Slip 05 - Viva Notes
+- Q1 (Bitbucket Branch, Merge & History): Be ready to explain the workflow, key commands, and purpose of each step.
+- Q2 (GitHub Branch, Merge & Pull): Know the difference between local vs remote operations, CI vs CD, or container vs VM.

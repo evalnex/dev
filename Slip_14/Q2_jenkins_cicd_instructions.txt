@@ -1,0 +1,16 @@
+STEP-BY-STEP INSTRUCTIONS (CI/CD with Jenkins, Git & Local HTTP Server)
+
+1. Push index.html and deploy.sh to your GitHub repository.
+2. Install/Start Jenkins (http://localhost:8080) and Apache/Nginx on your machine.
+3. In Jenkins -> "New Item" -> "Freestyle project":
+   - Source Code Management: Select "Git", paste your GitHub repo URL.
+   - Build Triggers: Enable "GitHub hook trigger for GITScm polling".
+   - Build Step -> "Execute shell":
+     chmod +x deploy.sh
+     ./deploy.sh
+4. In GitHub Repo -> Settings -> Webhooks -> Add webhook:
+   - Payload URL: http://<your-jenkins-url>/github-webhook/
+   - Content type: application/json
+   - Event: Just the push event.
+5. Push a change to GitHub -> Jenkins auto-builds & deploys to /var/www/html/.
+   Verify at http://localhost/

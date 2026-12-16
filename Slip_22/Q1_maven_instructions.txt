@@ -1,0 +1,11 @@
+STEP-BY-STEP INSTRUCTIONS (Maven Java Project & Compile)
+
+1. Ensure folder structure matches Q*_maven_project/:
+   pom.xml
+   src/main/java/com/example/App.java
+
+2. Inside the project folder, compile the code using Maven:
+   mvn compile
+
+3. Run the compiled Java class:
+   java -cp target/classes com.example.App

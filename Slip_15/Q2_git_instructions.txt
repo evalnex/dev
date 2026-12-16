@@ -1,0 +1,19 @@
+STEP-BY-STEP INSTRUCTIONS (Local Git Operations)
+
+1. Create a project folder and copy app.py into it:
+   mkdir my-git-project && cd my-git-project
+
+2. Initialize Git repository:
+   git init
+
+3. Check repository status:
+   git status
+
+4. Add file to staging area:
+   git add app.py
+
+5. Commit changes with a descriptive message:
+   git commit -m "Initial commit: add app.py"
+
+6. Verify commit history:
+   git log --oneline

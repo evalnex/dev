@@ -1,0 +1,3 @@
+Slip 02 - Viva Notes
+- Q1 (Docker & Containerization): Be ready to explain the workflow, key commands, and purpose of each step.
+- Q2 (Git Push to GitHub + History): Know the difference between local vs remote operations, CI vs CD, or container vs VM.

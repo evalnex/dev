@@ -1,0 +1,12 @@
+STEP-BY-STEP INSTRUCTIONS (CI using Webhook & Jenkins Execute Shell)
+
+1. Push index.html and deploy.sh to your Git repository.
+2. In Jenkins -> Create a "Freestyle project":
+   - SCM -> Git -> Enter repository URL.
+   - Build Triggers -> Check "GitHub hook trigger for GITScm polling".
+   - Build Steps -> Add "Execute shell":
+     sudo cp index.html /var/www/html/
+     echo "Deployment complete!"
+3. Configure Webhook in GitHub/GitLab pointing to:
+   http://<jenkins-host>:8080/github-webhook/
+4. Push a commit to trigger the build automatically and verify deployment.

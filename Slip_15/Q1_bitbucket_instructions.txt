@@ -1,0 +1,16 @@
+STEP-BY-STEP INSTRUCTIONS (Bitbucket: development Branch & Code Review PR)
+
+Task 1: Setup and Branching
+1. Create a repository on Bitbucket.org and clone it locally:
+   git clone <bitbucket-repo-url>
+   cd <repo-folder>
+2. Create 'development' branch and add app.py:
+   git checkout -b development
+   git add app.py
+   git commit -m "Add app.py on development branch"
+   git push -u origin development
+
+Task 2: Pull Request & Code Review
+3. Open Bitbucket.org -> "Pull requests" -> "Create pull request".
+4. Set Source = development, Destination = main.
+5. Assign yourself or a teammate as Reviewer, add a review comment, and click "Merge".
