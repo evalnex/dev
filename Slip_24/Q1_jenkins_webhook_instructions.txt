@@ -10,3 +10,20 @@ STEP-BY-STEP INSTRUCTIONS (CI using Webhook & Jenkins Execute Shell)
 3. Configure Webhook in GitHub/GitLab pointing to:
    http://<jenkins-host>:8080/github-webhook/
 4. Push a commit to trigger the build automatically and verify deployment.
+
+--- LINUX SETUP (Ubuntu/Debian) ---
+1. Install Java, Apache2, Git, and Jenkins:
+   sudo apt update
+   sudo apt install -y fontconfig openjdk-17-jre apache2 git
+   sudo wget -O /usr/share/keyrings/jenkins-keyring.asc https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+   echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/" | sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
+   sudo apt update
+   sudo apt install -y jenkins
+   sudo systemctl enable --now jenkins apache2
+
+2. Allow Jenkins user to copy to /var/www/html/ without password prompt:
+   echo "jenkins ALL=(ALL) NOPASSWD: /bin/cp" | sudo tee /etc/sudoers.d/jenkins-deploy
+   sudo chmod 440 /etc/sudoers.d/jenkins-deploy
+
+3. Unlock Jenkins:
+   sudo cat /var/lib/jenkins/secrets/initialAdminPassword

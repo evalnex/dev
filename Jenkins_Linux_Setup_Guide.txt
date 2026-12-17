@@ -1,0 +1,30 @@
+JENKINS + APACHE2 LINUX SETUP GUIDE (Ubuntu/Debian)
+===================================================
+
+1. Install Java, Apache2, Git, and Jenkins:
+   sudo apt update
+   sudo apt install -y fontconfig openjdk-17-jre apache2 git
+
+   sudo wget -O /usr/share/keyrings/jenkins-keyring.asc https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+   echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/" | sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
+   sudo apt update
+   sudo apt install -y jenkins
+
+   sudo systemctl enable --now jenkins apache2
+
+2. Allow Jenkins user to copy files to /var/www/html/ without password prompt:
+   echo "jenkins ALL=(ALL) NOPASSWD: /bin/cp" | sudo tee /etc/sudoers.d/jenkins-deploy
+   sudo chmod 440 /etc/sudoers.d/jenkins-deploy
+
+3. Unlock Jenkins:
+   sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+   Open http://localhost:8080 in browser, paste password, and install suggested plugins.
+
+4. Create Freestyle Project in Jenkins:
+   - New Item -> Freestyle project -> OK
+   - Source Code Management -> Git -> Paste your GitHub repo URL
+   - Build Triggers -> Enable "GitHub hook trigger for GITScm polling"
+   - Build Steps -> Execute shell:
+     chmod +x deploy.sh
+     ./deploy.sh
+   - Save -> Build Now -> Verify at http://localhost/
