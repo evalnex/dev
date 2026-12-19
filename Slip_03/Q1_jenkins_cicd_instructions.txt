@@ -1,33 +1,96 @@
-STEP-BY-STEP INSTRUCTIONS (CI/CD with Jenkins, Git & Local HTTP Server)
+Step 1: Create the Web Project & Initialize Git
+Open Command Prompt or PowerShell and run:
 
-1. Push index.html and deploy.sh to your GitHub repository.
-2. Install/Start Jenkins (http://localhost:8080) and Apache/Nginx on your machine.
-3. In Jenkins -> "New Item" -> "Freestyle project":
-   - Source Code Management: Select "Git", paste your GitHub repo URL.
-   - Build Triggers: Enable "GitHub hook trigger for GITScm polling".
-   - Build Step -> "Execute shell":
-     chmod +x deploy.sh
-     ./deploy.sh
-4. In GitHub Repo -> Settings -> Webhooks -> Add webhook:
-   - Payload URL: http://<your-jenkins-url>/github-webhook/
-   - Content type: application/json
-   - Event: Just the push event.
-5. Push a change to GitHub -> Jenkins auto-builds & deploys to /var/www/html/.
-   Verify at http://localhost/
+PowerShell
+mkdir C:\my-webapp
+cd C:\my-webapp
+git init -b main
+Create index.html (e.g., run notepad index.html) and paste:
 
---- LINUX SETUP (Ubuntu/Debian) ---
-1. Install Java, Apache2, Git, and Jenkins:
-   sudo apt update
-   sudo apt install -y fontconfig openjdk-17-jre apache2 git
-   sudo wget -O /usr/share/keyrings/jenkins-keyring.asc https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
-   echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/" | sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
-   sudo apt update
-   sudo apt install -y jenkins
-   sudo systemctl enable --now jenkins apache2
+HTML
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CI/CD Demo</title>
+</head>
+<body>
+    <h1>Hello from Jenkins + Git + Apache!</h1>
+    <p>Build version: 1.0</p>
+</body>
+</html>
+Save and commit it:
 
-2. Allow Jenkins user to copy to /var/www/html/ without password prompt:
-   echo "jenkins ALL=(ALL) NOPASSWD: /bin/cp" | sudo tee /etc/sudoers.d/jenkins-deploy
-   sudo chmod 440 /etc/sudoers.d/jenkins-deploy
+PowerShell
+git add .
+git commit -m "Initial commit: v1.0"
+If using GitHub: Push this repo to GitHub and copy its HTTPS URL ([https://github.com/](https://github.com/)<username>/<repo>.git).
 
-3. Unlock Jenkins:
-   sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+If keeping it local: Your repo URL will be file:///C:/my-webapp.
+
+Step 2: Start the Local HTTP Server (XAMPP Apache)
+Open XAMPP Control Panel.
+
+Click Start next to Apache (wait until it turns green).
+
+Your web root folder is C:\xampp\htdocs.
+
+(If Apache fails on port 80, check that Skype/IIS/another server isn't using port 80, or change Apache's port in XAMPP Config → httpd.conf and use http://localhost:<port>/.)
+
+Step 3: Start & Open Jenkins
+Press Win + R, type services.msc, and press Enter.
+
+Find Jenkins, right-click it, and click Start.
+
+Open your browser and go to http://localhost:8080.
+
+(If it asks for an administrator password on first launch, open C:\ProgramData\Jenkins\.jenkins\secrets\initialAdminPassword in Notepad and paste the password.)
+
+Step 4: Create a Jenkins Freestyle Job
+Click New Item on the left menu.
+
+Enter a name like WebApp-CICD, select Freestyle project, and click OK.
+
+Source Code Management:
+
+Select Git.
+
+Repository URL: paste your GitHub HTTPS URL, or file:///C:/my-webapp for a local repo.
+
+Branches to build: */main (or */master if git branch shows master).
+
+Build Triggers (CI):
+
+Check Poll SCM.
+
+In Schedule, enter: * * * * * (checks Git every 1 minute).
+
+Build Steps (CD):
+
+Click Add build step → Execute Windows batch command.
+
+Paste:
+
+DOS
+xcopy /E /Y * C:\xampp\htdocs\
+Click Save.
+
+Step 5: Run the First Build & Verify
+Click Build Now on the left menu of your job.
+
+Wait for build #1 to show a green checkmark (Success).
+
+Open http://localhost/ in your browser — you should see Build version: 1.0.
+
+Step 6: Demonstrate Automatic CI/CD (Live Update)
+Open C:\my-webapp\index.html and change Build version: 1.0 to Build version: 2.0.
+
+Commit (and push if using GitHub):
+
+PowerShell
+cd C:\my-webapp
+git add index.html
+git commit -m "Updated to v2.0"
+git push   # only if using GitHub
+Do not copy files manually. Wait about 1 minute — Jenkins will automatically run build #2 and update C:\xampp\htdocs\.
+
+Refresh http://localhost/ — it now shows Build version: 2.0.
